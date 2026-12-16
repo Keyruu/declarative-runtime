@@ -1,0 +1,908 @@
+{
+  "format_version": "1.0",
+  "resource_schemas": {
+    "pocketid_application_config": {
+      "block": {
+        "attributes": {
+          "accent_color": {
+            "computed": true,
+            "description": "Accent color used in the UI.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "allow_own_account_edit": {
+            "computed": true,
+            "description": "Whether users can edit their own account (\"true\" or \"false\").",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "allow_user_signups": {
+            "computed": true,
+            "description": "User signup mode: \"disabled\", \"withToken\", or \"open\".",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "app_name": {
+            "computed": true,
+            "description": "The name of the application.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "background_image": {
+            "description": "The sign-in page background image.",
+            "description_kind": "plain",
+            "nested_type": {
+              "attributes": {
+                "sha256": {
+                  "computed": true,
+                  "description": "SHA-256 of the image file, computed at plan time.",
+                  "description_kind": "plain",
+                  "type": "string"
+                },
+                "source": {
+                  "description": "Path to the image file.",
+                  "description_kind": "plain",
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "nesting_mode": "single"
+            },
+            "optional": true
+          },
+          "dark_logo": {
+            "description": "The application logo in dark mode.",
+            "description_kind": "plain",
+            "nested_type": {
+              "attributes": {
+                "sha256": {
+                  "computed": true,
+                  "description": "SHA-256 of the image file, computed at plan time.",
+                  "description_kind": "plain",
+                  "type": "string"
+                },
+                "source": {
+                  "description": "Path to the image file.",
+                  "description_kind": "plain",
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "nesting_mode": "single"
+            },
+            "optional": true
+          },
+          "default_profile_picture": {
+            "description": "The profile picture of users without their own.",
+            "description_kind": "plain",
+            "nested_type": {
+              "attributes": {
+                "sha256": {
+                  "computed": true,
+                  "description": "SHA-256 of the image file, computed at plan time.",
+                  "description_kind": "plain",
+                  "type": "string"
+                },
+                "source": {
+                  "description": "Path to the image file.",
+                  "description_kind": "plain",
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "nesting_mode": "single"
+            },
+            "optional": true
+          },
+          "disable_animations": {
+            "computed": true,
+            "description": "Whether to disable UI animations (\"true\" or \"false\").",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "email_api_key_expiration_enabled": {
+            "computed": true,
+            "description": "Whether API key expiration emails are enabled (\"true\" or \"false\").",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "email_login_notification_enabled": {
+            "computed": true,
+            "deprecated": true,
+            "deprecation_message": "Removed in Pocket ID 2.19.0. Use email_login_notification_mode instead.",
+            "description": "Whether login notification emails are enabled (\"true\" or \"false\"). Pocket ID < 2.19.0 only.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "email_login_notification_mode": {
+            "computed": true,
+            "description": "When to send login notification emails: \"disabled\", \"always\", \"ipAndUserAgent\", or \"browserRecognition\". Requires Pocket ID >= 2.19.0.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "email_logo": {
+            "description": "The logo used in emails.",
+            "description_kind": "plain",
+            "nested_type": {
+              "attributes": {
+                "sha256": {
+                  "computed": true,
+                  "description": "SHA-256 of the image file, computed at plan time.",
+                  "description_kind": "plain",
+                  "type": "string"
+                },
+                "source": {
+                  "description": "Path to the image file.",
+                  "description_kind": "plain",
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "nesting_mode": "single"
+            },
+            "optional": true
+          },
+          "email_one_time_access_as_admin_enabled": {
+            "computed": true,
+            "description": "Whether admins can use one-time access email links (\"true\" or \"false\").",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "email_one_time_access_as_unauthenticated_enabled": {
+            "computed": true,
+            "description": "Whether unauthenticated users can request one-time access email links (\"true\" or \"false\").",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "email_verification": {
+            "computed": true,
+            "description": "Email verification mode: \"disabled\", \"optional\", or \"required\". \"required\" needs require_user_email = \"true\", emails_verified = \"false\", and SMTP host and sender set. Requires Pocket ID >= 2.19.0.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "email_verification_enabled": {
+            "computed": true,
+            "deprecated": true,
+            "deprecation_message": "Removed in Pocket ID 2.19.0. Use email_verification instead.",
+            "description": "Whether email verification is enabled (\"true\" or \"false\"). Pocket ID < 2.19.0 only.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "emails_verified": {
+            "computed": true,
+            "description": "Whether user emails are considered verified (\"true\" or \"false\").",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "favicon": {
+            "description": "The favicon.",
+            "description_kind": "plain",
+            "nested_type": {
+              "attributes": {
+                "sha256": {
+                  "computed": true,
+                  "description": "SHA-256 of the image file, computed at plan time.",
+                  "description_kind": "plain",
+                  "type": "string"
+                },
+                "source": {
+                  "description": "Path to the image file.",
+                  "description_kind": "plain",
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "nesting_mode": "single"
+            },
+            "optional": true
+          },
+          "home_page_url": {
+            "computed": true,
+            "description": "URL of the application home page.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "id": {
+            "computed": true,
+            "description": "Fixed identifier of the application configuration singleton.",
+            "description_kind": "plain",
+            "type": "string"
+          },
+          "ldap_admin_group_name": {
+            "computed": true,
+            "description": "LDAP group name granting admin privileges.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "ldap_attribute_group_member": {
+            "computed": true,
+            "description": "LDAP attribute for group membership.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "ldap_attribute_group_name": {
+            "computed": true,
+            "description": "LDAP attribute for the group name.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "ldap_attribute_group_unique_identifier": {
+            "computed": true,
+            "description": "LDAP attribute for the group unique identifier.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "ldap_attribute_user_display_name": {
+            "computed": true,
+            "description": "LDAP attribute for the user display name.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "ldap_attribute_user_email": {
+            "computed": true,
+            "description": "LDAP attribute for the user email.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "ldap_attribute_user_first_name": {
+            "computed": true,
+            "description": "LDAP attribute for the user first name.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "ldap_attribute_user_last_name": {
+            "computed": true,
+            "description": "LDAP attribute for the user last name.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "ldap_attribute_user_profile_picture": {
+            "computed": true,
+            "description": "LDAP attribute for the user profile picture.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "ldap_attribute_user_unique_identifier": {
+            "computed": true,
+            "description": "LDAP attribute for the user unique identifier.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "ldap_attribute_user_username": {
+            "computed": true,
+            "description": "LDAP attribute for the username.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "ldap_base": {
+            "computed": true,
+            "description": "LDAP search base.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "ldap_bind_dn": {
+            "computed": true,
+            "description": "LDAP bind DN.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "ldap_bind_password": {
+            "computed": true,
+            "description": "LDAP bind password.",
+            "description_kind": "plain",
+            "optional": true,
+            "sensitive": true,
+            "type": "string"
+          },
+          "ldap_enabled": {
+            "computed": true,
+            "description": "Whether LDAP integration is enabled (\"true\" or \"false\").",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "ldap_skip_cert_verify": {
+            "computed": true,
+            "description": "Whether to skip LDAP certificate verification (\"true\" or \"false\").",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "ldap_soft_delete_users": {
+            "computed": true,
+            "description": "Whether to soft-delete users removed from LDAP (\"true\" or \"false\").",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "ldap_url": {
+            "computed": true,
+            "description": "LDAP server URL.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "ldap_user_group_search_filter": {
+            "computed": true,
+            "description": "LDAP user group search filter.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "ldap_user_search_filter": {
+            "computed": true,
+            "description": "LDAP user search filter.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "logo": {
+            "description": "The application logo.",
+            "description_kind": "plain",
+            "nested_type": {
+              "attributes": {
+                "sha256": {
+                  "computed": true,
+                  "description": "SHA-256 of the image file, computed at plan time.",
+                  "description_kind": "plain",
+                  "type": "string"
+                },
+                "source": {
+                  "description": "Path to the image file.",
+                  "description_kind": "plain",
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "nesting_mode": "single"
+            },
+            "optional": true
+          },
+          "require_user_email": {
+            "computed": true,
+            "description": "Whether a user email is required (\"true\" or \"false\").",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "session_duration": {
+            "computed": true,
+            "description": "Session duration in minutes.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "signup_default_custom_claims": {
+            "computed": true,
+            "description": "JSON object of custom claims assigned to users created via signup.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "signup_default_user_group_ids": {
+            "computed": true,
+            "description": "JSON array of user group IDs assigned to users created via signup.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "smtp_from": {
+            "computed": true,
+            "description": "Email address used as the sender.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "smtp_host": {
+            "computed": true,
+            "description": "SMTP server host.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "smtp_password": {
+            "computed": true,
+            "description": "SMTP authentication password.",
+            "description_kind": "plain",
+            "optional": true,
+            "sensitive": true,
+            "type": "string"
+          },
+          "smtp_port": {
+            "computed": true,
+            "description": "SMTP server port.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "smtp_skip_cert_verify": {
+            "computed": true,
+            "description": "Whether to skip SMTP certificate verification (\"true\" or \"false\").",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "smtp_tls": {
+            "computed": true,
+            "description": "SMTP TLS mode: \"none\", \"starttls\", or \"tls\".",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "smtp_user": {
+            "computed": true,
+            "description": "SMTP authentication user.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          }
+        },
+        "description": "Manages the global application configuration of a Pocket ID instance. This is a singleton resource: only one should exist per instance. Any attribute left unset inherits the current server-side value, and removing the resource from configuration leaves the live configuration untouched.",
+        "description_kind": "markdown"
+      },
+      "version": 0
+    },
+    "pocketid_client": {
+      "block": {
+        "attributes": {
+          "allowed_user_groups": {
+            "description": "Set of user group IDs that are allowed to use this client. If empty, all users can use this client.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": [
+              "set",
+              "string"
+            ]
+          },
+          "callback_urls": {
+            "description": "List of allowed callback URLs for the OIDC client.",
+            "description_kind": "plain",
+            "required": true,
+            "type": [
+              "list",
+              "string"
+            ]
+          },
+          "client_id": {
+            "description": "The client ID to use for the OIDC client. If not set, one will be generated. Must be between 2 and 128 characters.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "client_secret": {
+            "computed": true,
+            "description": "The client secret for non-public clients. Only available during resource creation for non-public clients.When specified, it must have at least a length of 16 and consist only of printable ASCII characters.It is recommended to leave this empty and let Pocket ID automatically generate a secret.",
+            "description_kind": "plain",
+            "optional": true,
+            "sensitive": true,
+            "type": "string"
+          },
+          "client_secret_id": {
+            "computed": true,
+            "description": "Identifier of the client secret currently tracked by Terraform, used to revoke the previous secret when client_secret is rotated. Empty on Pocket ID versions before 2.14.0, which keep only one secret per client. Resources created before this attribute existed do not revoke their previous secret on the first rotation; revoke it in the Pocket ID UI.",
+            "description_kind": "plain",
+            "type": "string"
+          },
+          "dark_logo_url": {
+            "description": "URL of the client's dark-mode logo, downloaded by Pocket ID. When not set, a logo added outside Terraform is left untouched; removing a URL that Terraform set deletes the logo.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "federated_identities": {
+            "description": "List of federated identities (workload identity federation) allowed to authenticate as this client.",
+            "description_kind": "plain",
+            "nested_type": {
+              "attributes": {
+                "audience": {
+                  "description": "The expected audience of the federated identity token.",
+                  "description_kind": "plain",
+                  "optional": true,
+                  "type": "string"
+                },
+                "issuer": {
+                  "description": "The issuer of the federated identity token.",
+                  "description_kind": "plain",
+                  "required": true,
+                  "type": "string"
+                },
+                "jwks": {
+                  "description": "Optional JWKS used to validate the federated identity token.",
+                  "description_kind": "plain",
+                  "optional": true,
+                  "type": "string"
+                },
+                "subject": {
+                  "description": "The expected subject of the federated identity token.",
+                  "description_kind": "plain",
+                  "optional": true,
+                  "type": "string"
+                }
+              },
+              "nesting_mode": "list"
+            },
+            "optional": true
+          },
+          "has_dark_logo": {
+            "computed": true,
+            "description": "Whether the client has a dark-mode logo configured.",
+            "description_kind": "plain",
+            "type": "bool"
+          },
+          "has_logo": {
+            "computed": true,
+            "description": "Whether the client has a logo configured.",
+            "description_kind": "plain",
+            "type": "bool"
+          },
+          "id": {
+            "computed": true,
+            "description": "The ID of the OIDC client.",
+            "description_kind": "plain",
+            "type": "string"
+          },
+          "is_public": {
+            "computed": true,
+            "description": "Whether this is a public client (no client secret). Defaults to false.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "bool"
+          },
+          "launch_url": {
+            "computed": true,
+            "description": "Optional launch URL associated with the client.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "logo_url": {
+            "description": "URL of the client's logo, downloaded by Pocket ID. When not set, a logo added outside Terraform is left untouched; removing a URL that Terraform set deletes the logo.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "logout_callback_urls": {
+            "description": "List of allowed logout callback URLs for the OIDC client.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": [
+              "list",
+              "string"
+            ]
+          },
+          "name": {
+            "description": "The display name of the OIDC client.",
+            "description_kind": "plain",
+            "required": true,
+            "type": "string"
+          },
+          "pkce_enabled": {
+            "computed": true,
+            "description": "Whether PKCE is enabled for this client. Defaults to true.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "bool"
+          },
+          "requires_pushed_authorization_requests": {
+            "computed": true,
+            "description": "Whether this client requires Pushed Authorization Requests (PAR, RFC 9126). Defaults to false. Applies to confidential clients only — Pocket ID coerces this to false for public clients (is_public = true). Enforced only by Pocket ID versions that support PAR (v2.9.0+); on older versions the value is stored in state but not enforced.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "bool"
+          },
+          "requires_reauthentication": {
+            "computed": true,
+            "description": "Whether this client requires reauthentication for certain flows. Defaults to false.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "bool"
+          }
+        },
+        "description": "Manages an OIDC client in Pocket ID. OIDC clients are applications that can authenticate users through Pocket ID.\n\n~> **Note** The client secret is only available during resource creation and cannot be retrieved later. Store it securely.",
+        "description_kind": "markdown"
+      },
+      "version": 0
+    },
+    "pocketid_group": {
+      "block": {
+        "attributes": {
+          "custom_claims": {
+            "description": "Custom claims to include in the OIDC tokens of users in this group, as a map of claim name to value. Setting this attribute replaces all custom claims for the group. Reserved claim names (e.g. `email`, `groups`, `sub`) are rejected by Pocket ID.",
+            "description_kind": "markdown",
+            "optional": true,
+            "type": [
+              "map",
+              "string"
+            ]
+          },
+          "friendly_name": {
+            "description": "The friendly display name of the user group.",
+            "description_kind": "plain",
+            "required": true,
+            "type": "string"
+          },
+          "id": {
+            "computed": true,
+            "description": "The ID of the user group.",
+            "description_kind": "plain",
+            "type": "string"
+          },
+          "name": {
+            "description": "The unique name identifier of the user group. This is used as the technical identifier and will be included in tokens.",
+            "description_kind": "markdown",
+            "required": true,
+            "type": "string"
+          }
+        },
+        "description": "Manages a user group in Pocket ID. Groups can be used to organize users and control access to OIDC clients.",
+        "description_kind": "markdown"
+      },
+      "version": 0
+    },
+    "pocketid_ldap_sync": {
+      "block": {
+        "attributes": {
+          "id": {
+            "computed": true,
+            "description": "Identifier of the sync resource.",
+            "description_kind": "markdown",
+            "type": "string"
+          },
+          "synced_at": {
+            "computed": true,
+            "description": "Timestamp (RFC3339) of the most recent sync triggered by this resource.",
+            "description_kind": "markdown",
+            "type": "string"
+          },
+          "triggers": {
+            "description": "Arbitrary map of values that forces a new LDAP sync when it changes. Typically wired to the LDAP configuration values so a sync runs whenever they change. If omitted, the sync runs only once (on create).",
+            "description_kind": "markdown",
+            "optional": true,
+            "type": [
+              "map",
+              "string"
+            ]
+          }
+        },
+        "description": "Triggers an LDAP synchronization in Pocket ID. This is an action resource: applying it runs a sync, and changing `triggers` forces a new sync (the resource is recreated). LDAP must be enabled in the application configuration, otherwise the sync — and the apply — fails.",
+        "description_kind": "markdown"
+      },
+      "version": 0
+    },
+    "pocketid_one_time_access_token": {
+      "block": {
+        "attributes": {
+          "created_at": {
+            "computed": true,
+            "description": "The creation time of the token in RFC3339 format.",
+            "description_kind": "markdown",
+            "type": "string"
+          },
+          "expires_at": {
+            "computed": true,
+            "description": "The computed expiration time of the token in RFC3339 format (created_at + ttl).",
+            "description_kind": "markdown",
+            "type": "string"
+          },
+          "id": {
+            "computed": true,
+            "description": "The unique identifier of the one-time access token (same as user_id).",
+            "description_kind": "markdown",
+            "type": "string"
+          },
+          "token": {
+            "computed": true,
+            "description": "The one-time access token value. Returned only on creation.",
+            "description_kind": "markdown",
+            "sensitive": true,
+            "type": "string"
+          },
+          "ttl": {
+            "description": "Lifetime of the token expressed as a Go duration string (e.g. `15m`, `1h`, `24h`). Must be greater than 1 second and at most 744h (31 days). Changing this forces a new token to be created.",
+            "description_kind": "markdown",
+            "required": true,
+            "type": "string"
+          },
+          "user_id": {
+            "description": "The ID of the user this token belongs to.",
+            "description_kind": "markdown",
+            "required": true,
+            "type": "string"
+          }
+        },
+        "description": "Manages a one-time access token for a user in Pocket ID. These tokens let a user authenticate when they don't have access to their passkey. The token value is returned only once on creation and cannot be read back (pocket-id exposes no read endpoint), so it is stored in Terraform state as a sensitive value.",
+        "description_kind": "markdown"
+      },
+      "version": 0
+    },
+    "pocketid_scim_service_provider": {
+      "block": {
+        "attributes": {
+          "client_id": {
+            "description": "The ID of the OIDC client this SCIM service provider configuration belongs to.",
+            "description_kind": "plain",
+            "required": true,
+            "type": "string"
+          },
+          "created_at": {
+            "computed": true,
+            "description": "The timestamp when the SCIM service provider configuration was created.",
+            "description_kind": "plain",
+            "type": "string"
+          },
+          "endpoint": {
+            "description": "The SCIM endpoint base URL of the external service to provision to.",
+            "description_kind": "plain",
+            "required": true,
+            "type": "string"
+          },
+          "id": {
+            "computed": true,
+            "description": "The unique identifier of the SCIM service provider configuration.",
+            "description_kind": "plain",
+            "type": "string"
+          },
+          "last_synced_at": {
+            "computed": true,
+            "description": "The timestamp of the last successful SCIM synchronization.",
+            "description_kind": "plain",
+            "type": "string"
+          },
+          "token": {
+            "description": "The bearer token used to authenticate against the SCIM endpoint. This value is sensitive.",
+            "description_kind": "plain",
+            "optional": true,
+            "sensitive": true,
+            "type": "string"
+          }
+        },
+        "description": "Manages the SCIM service provider configuration for an OIDC client in Pocket ID. This enables Pocket ID to provision users and groups to an external service via SCIM. Each OIDC client may have a single SCIM service provider configuration.",
+        "description_kind": "markdown"
+      },
+      "version": 0
+    },
+    "pocketid_user": {
+      "block": {
+        "attributes": {
+          "custom_claims": {
+            "description": "Custom claims to include in the user's OIDC tokens, as a map of claim name to value. Setting this attribute replaces all custom claims for the user. Reserved claim names (e.g. `email`, `groups`, `sub`) are rejected by Pocket ID.",
+            "description_kind": "markdown",
+            "optional": true,
+            "type": [
+              "map",
+              "string"
+            ]
+          },
+          "disabled": {
+            "computed": true,
+            "description": "Whether the user account is disabled. Defaults to false.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "bool"
+          },
+          "display_name": {
+            "computed": true,
+            "description": "The display name of the user. Computed from first and last name if not set.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "email": {
+            "description": "The email address of the user.",
+            "description_kind": "plain",
+            "required": true,
+            "type": "string"
+          },
+          "email_verified": {
+            "computed": true,
+            "description": "Whether the user's email address is verified. Defaults to false.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "bool"
+          },
+          "first_name": {
+            "description": "The first name of the user.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "groups": {
+            "description": "List of group IDs the user belongs to.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": [
+              "set",
+              "string"
+            ]
+          },
+          "id": {
+            "computed": true,
+            "description": "The ID of the user. If not set, Pocket ID generates a UUID automatically. If set, it must be a valid UUID. Changing this value forces recreation of the resource.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "is_admin": {
+            "computed": true,
+            "description": "Whether the user has administrator privileges. Defaults to false.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "bool"
+          },
+          "last_name": {
+            "description": "The last name of the user.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "locale": {
+            "description": "The locale preference for the user (e.g., 'en', 'fr').",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "profile_picture": {
+            "description": "The user's profile picture.",
+            "description_kind": "plain",
+            "nested_type": {
+              "attributes": {
+                "sha256": {
+                  "computed": true,
+                  "description": "SHA-256 of the image file, computed at plan time.",
+                  "description_kind": "plain",
+                  "type": "string"
+                },
+                "source": {
+                  "description": "Path to the image file.",
+                  "description_kind": "plain",
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "nesting_mode": "single"
+            },
+            "optional": true
+          },
+          "username": {
+            "description": "The username for the user. Must be unique.",
+            "description_kind": "plain",
+            "required": true,
+            "type": "string"
+          }
+        },
+        "description": "Manages a user in Pocket ID.\n\n~> **Important** Users must complete passkey registration through the Pocket ID web interface. This resource only creates the user account; authentication setup must be done separately.",
+        "description_kind": "markdown"
+      },
+      "version": 0
+    }
+  },
+  "source": "pocket-id/pocketid",
+  "version": "2.6.0"
+}

@@ -50,6 +50,10 @@
           inherit pkgs;
           inherit (inputs) nix-tf-schema;
         };
+        pocket-id = import ./services/pocket-id/lib.nix {
+          inherit pkgs;
+          inherit (inputs) nix-tf-schema;
+        };
         postgresql = import ./services/postgresql/lib.nix {
           inherit pkgs;
           inherit (inputs) nix-tf-schema;
@@ -129,6 +133,15 @@
             };
             tfConfig = libs.lldap.lldapTfConfig;
             fixtures = import ./services/lldap/fixtures.nix;
+          };
+
+          pocket-id-rendered-fixtures = renderFixtures {
+            name = "pocket-id";
+            options = libs.pocket-id.resourceOptions // {
+              baseUrl = urlOption "http://127.0.0.1:1411";
+            };
+            tfConfig = libs.pocket-id.pocketIdTfConfig;
+            fixtures = import ./services/pocket-id/fixtures.nix;
           };
 
           postgresql-rendered-fixtures = renderFixtures {
@@ -224,6 +237,7 @@
       nixosModules.forgejo = withSchemaLib ./services/forgejo/module.nix;
       nixosModules.keycloak = withSchemaLib ./services/keycloak/module.nix;
       nixosModules.lldap = withSchemaLib ./services/lldap/module.nix;
+      nixosModules.pocket-id = withSchemaLib ./services/pocket-id/module.nix;
       nixosModules.postgresql = withSchemaLib ./services/postgresql/module.nix;
 
       nixosConfigurations = lib.mapAttrs' (
@@ -272,6 +286,10 @@
           inherit (inputs) self;
         })
         // (import ./services/lldap/checks.nix {
+          inherit pkgs;
+          inherit (inputs) self;
+        })
+        // (import ./services/pocket-id/checks.nix {
           inherit pkgs;
           inherit (inputs) self;
         })

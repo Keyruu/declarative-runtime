@@ -70,7 +70,7 @@ without a secret.
 | `services.pocket-id.runtime` | Default                                         | Meaning                                                                          |
 | ---------------------------- | ----------------------------------------------- | -------------------------------------------------------------------------------- |
 | `enable`                     | `false`                                         | Requires the NixOS Pocket ID server.                                             |
-| `baseUrl`                    | `http://127.0.0.1:<PORT>`                       | Local provider and `/healthz` endpoint, default port 1411.                       |
+| `baseUrl`                    | `http://127.0.0.1:<PORT>`                       | Local API for provider and authenticated readiness, default port 1411.           |
 | `tokenFile`                  | `services.pocket-id.credentials.STATIC_API_KEY` | Runtime file containing an admin token.                                          |
 | `preventDestroy`             | `true`                                          | Reject the entire plan on delete or replacement, including omitted declarations. |
 
@@ -109,11 +109,16 @@ nix build --no-link --print-out-paths \
   '.#checks.x86_64-linux.pocket-id'
 ```
 
-The VM uses the live API to verify membership, restrictions, a supplied client
-secret, a second apply, disabling a user and refusing a destructive plan.
+The VM verifies that an authenticated read precedes parallel creation of 15
+groups on a fresh database. It also checks membership, client restrictions,
+a supplied secret, a second apply, disabling a user and refusing a destructive plan.
 
 ## Security and operations
 
+- Pocket ID creates its static API user on the first authenticated request.
+  The reconciler checks `GET /api/user-groups` before starting OpenTofu so
+  concurrent writes cannot race that initialization. A 401 stops the unit
+  before any resources are applied.
 - Use `client_secretFile`, not a literal. The module passes files through
   `LoadCredential=` into sensitive variables. Generated JSON still contains
   declared account metadata, including email addresses, in the Nix store.

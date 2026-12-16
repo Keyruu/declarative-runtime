@@ -60,7 +60,7 @@ let
     };
 in
 {
-  inherit provider providerSource;
+  inherit provider providerSource tokenVar;
   inherit (generated) checks coverage resourceTypes;
   resourceOptions = genlib.resourceOptions generated.resourceTypes;
   pocketIdTfConfig = cfg: render (cfg // { user = lib.mapAttrs normalizeUser cfg.user; });

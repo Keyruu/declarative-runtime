@@ -1,7 +1,16 @@
 # Exercise the same group references and secret files in the rendered fixture and VM.
 {
   main = {
-    group.readers.friendly_name = "Readers";
+    # Independent groups let OpenTofu issue concurrent writes on an empty database.
+    group = {
+      readers.friendly_name = "Readers";
+    }
+    // builtins.listToAttrs (
+      builtins.genList (i: {
+        name = "team_${toString i}";
+        value.friendly_name = "Team ${toString i}";
+      }) 14
+    );
     user.alice = {
       email = "alice@example.test";
       display_name = "Alice";

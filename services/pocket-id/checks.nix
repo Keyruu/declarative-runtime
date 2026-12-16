@@ -8,7 +8,10 @@ in
     name = "declarative-pocket-id";
     nodes.machine = { lib, ... }: {
       imports = [ self.nixosModules.default ];
-      virtualisation.memorySize = 2048;
+      virtualisation = {
+        cores = 4;
+        memorySize = 2048;
+      };
 
       # Synthetic credentials only. Real deployments supply runtime files.
       environment.etc = {
@@ -59,6 +62,11 @@ in
           ))
 
       machine.wait_for_unit(unit)
+      # A lucky scheduler can let every POST succeed even without the bootstrap read.
+      first = machine.succeed("journalctl -b -u pocket-id.service -o cat | grep -m1 'path=/api/user-groups '")
+      assert "method=GET" in first and "status=200" in first, first
+      names = {g["name"] for g in api("user-groups")["data"]}
+      assert names == {"readers"} | {f"team_{i}" for i in range(14)}, names
       alice = next(u for u in api("users")["data"] if u["username"] == "alice")
       user_path = "users/" + alice["id"]
       groups = api(user_path)["userGroups"]

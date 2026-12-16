@@ -79,10 +79,18 @@ in
         inherit (server) user group;
         stateDir = server.dataDir;
         afterUnits = [ "pocket-id.service" ];
-        healthUrl = "${cfg.baseUrl}/healthz";
+        healthUrl = null;
         executor = if cfg.preventDestroy then guarded else tofu;
       })
       {
+        # Pocket ID creates its static API user on first use. Authenticate once
+        # before parallel provider requests can race to create that same user.
+        preStart = ''
+          curl -fsS --retry 60 --retry-delay 2 --retry-connrefused --max-time 10 \
+            -o /dev/null -H @- ${lib.escapeShellArg "${cfg.baseUrl}/api/user-groups"} \
+            <<<"X-API-Key: $(<"$CREDENTIALS_DIRECTORY/${tflib.tokenVar}")"
+        '';
+
         # A saved plan contains input variables, including the admin token.
         serviceConfig.RuntimeDirectory = "declarative-pocket-id";
         serviceConfig.RuntimeDirectoryMode = "0700";

@@ -91,9 +91,6 @@ in
             <<<"X-API-Key: $(<"$CREDENTIALS_DIRECTORY/${tflib.tokenVar}")"
         '';
 
-        # A saved plan contains input variables, including the admin token.
-        serviceConfig.RuntimeDirectory = "declarative-pocket-id";
-        serviceConfig.RuntimeDirectoryMode = "0700";
         # Also reapply when the service comes back after a backup.
         wantedBy = [ "pocket-id.service" ];
         partOf = [ "pocket-id.service" ];

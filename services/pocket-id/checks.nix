@@ -91,7 +91,11 @@ in
 
       assert authenticate("hackme-hackme-hackme-client") == "invalid_grant"
       assert authenticate("wrong") == "invalid_client"
+      # A previous Nix build can leave a checksum for the same provider version.
+      machine.succeed(f"sed -i 's|h1:[^\"]*|h1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=|' {work}/.terraform.lock.hcl")
       machine.succeed(f"systemctl restart {unit}")
+      machine.succeed(f"test -d /run/declarative-pocket-id/tofu/providers && test ! -e {work}/.terraform")
+      machine.fail(f"grep -q 'h1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=' {work}/.terraform.lock.hcl")
       machine.succeed(f"journalctl -u {unit} | grep '0 added, 0 changed, 0 destroyed'")
       assert api("oidc/clients/books/secrets")[0]["id"] == secrets[0]["id"]
 

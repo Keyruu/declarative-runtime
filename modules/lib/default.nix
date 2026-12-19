@@ -543,6 +543,15 @@ rec {
     }:
     let
       confFile = tfJsonFile name tfConfig;
+      # A Nix rebuild can change the provider package without changing its version.
+      providerConfig = tfJsonFile "${name}-providers" {
+        terraform = { inherit (tfConfig.terraform) required_providers; };
+      };
+      providerLock = pkgs.runCommand "${name}-provider-lock" { nativeBuildInputs = [ executor ]; } ''
+        cp ${providerConfig} main.tf.json
+        tofu init -backend=false -input=false -no-color
+        cp .terraform.lock.hcl "$out"
+      '';
       # admin token + per-resource secrets, all read via LoadCredential
       # so they never land in the world-readable store.
       allCredentials =
@@ -568,8 +577,11 @@ rec {
       after = afterUnits;
       requires = afterUnits;
       wantedBy = [ "multi-user.target" ];
-      # re-apply when the generated config changes.
-      restartTriggers = [ confFile ];
+      # Re-apply when the generated config or packaged provider changes.
+      restartTriggers = [
+        confFile
+        providerLock
+      ];
       path = [
         executor
         pkgs.curl
@@ -582,6 +594,8 @@ rec {
       serviceConfig = {
         Type = "oneshot";
         RemainAfterExit = true;
+        RuntimeDirectory = name;
+        RuntimeDirectoryMode = "0700";
         # run as the service's own user so tfstate sits next to its data.
         User =
           assert lib.assertMsg (sharedStateDirMode == null || dynamicUser)
@@ -617,6 +631,8 @@ rec {
 
         # refresh the generated config (tfstate persists across runs).
         install -m 0600 ${confFile} ./main.tf.json
+        install -m 0600 ${providerLock} .terraform.lock.hcl
+        export TF_DATA_DIR="$RUNTIME_DIRECTORY/tofu"
 
       ''
       + lib.optionalString (healthUrl != null) ''
@@ -634,7 +650,7 @@ rec {
         for id in ${lib.escapeShellArgs (lib.attrNames allCredentials)}; do
           export "TF_VAR_$id=$(cat "$CREDENTIALS_DIRECTORY/$id")"
         done
-        tofu init -upgrade -no-color
+        tofu init -lockfile=readonly -input=false -no-color
         tofu apply -auto-approve -input=false -no-color
       '';
     };
